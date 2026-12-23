@@ -1,0 +1,1 @@
+var e={"zh-CN":{plantUml:`PlantUML 图`,mediaPlaybackFailed:`无法播放媒体。请检查文件或播放权限，然后重试。`,toggle:e=>`折叠或展开：${e}`},en:{plantUml:`PlantUML diagram`,mediaPlaybackFailed:`Couldn’t play the media. Check the file or playback permission, then try again.`,toggle:e=>`Fold or unfold: ${e}`}};export{e as t};

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 960" fill="none">
+  <defs>
+    <path id="bend" d="M542 42H327A92 92 0 0 0 262 69L-176 507"/>
+    <g id="stripe" stroke-width="20">
+      <use href="#bend" stroke="#2e2341"/>
+      <use href="#bend" y="19" stroke="#ea3742"/>
+      <use href="#bend" y="38" stroke="#ff8613"/>
+      <use href="#bend" y="57" stroke="#fff5c6"/>
+      <use href="#bend" y="76" stroke="#15b8b0"/>
+      <use href="#bend" y="95" stroke="#254ca7"/>
+      <use href="#bend" y="114" stroke="#2e2341"/>
+    </g>
+    <g id="channel">
+      <circle r="88" fill="#1b192f"/>
+      <circle r="77" fill="#ffcd00"/>
+      <circle r="64" fill="#f34130"/>
+      <circle r="46" fill="#fff3cc"/>
+      <circle r="31" fill="#14b6b6"/>
+      <circle r="22" fill="#2e2341"/>
+    </g>
+    <pattern id="mesh" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="4" fill="#e88321"/>
+    </pattern>
+  </defs>
+  <path fill="url(#mesh)" d="M91 0h409v600L143 960H0V200Z"/>
+  <use href="#stripe"/>
+  <use href="#channel" transform="translate(495 340) scale(2.1)"/>
+  <use href="#stripe" transform="translate(0 580)"/>
+  <g fill="#231b35">
+    <path d="M387 529h26l-44 44h-26zm40 0h26l-44 44h-26zm40 0h26l-44 44h-26zm40 0h26l-44 44h-26Z"/>
+    <rect x="145" y="345" width="142" height="94" rx="30" transform="rotate(-19 216 392)"/>
+  </g>
+  <rect x="156" y="356" width="120" height="72" rx="19" fill="#fff9ec" transform="rotate(-19 216 392)"/>
+</svg>

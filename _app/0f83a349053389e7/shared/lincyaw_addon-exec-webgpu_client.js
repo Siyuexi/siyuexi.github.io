@@ -1,0 +1,1 @@
+export{r as createWebgpuExecutor,t as execWebgpuPlugin}from"../assets/plugin-BxXAoTbm.js";

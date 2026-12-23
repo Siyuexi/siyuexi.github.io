@@ -1,0 +1,1 @@
+function e(e){return e.trim().toLowerCase().replace(/[^a-z0-9]/g,`_`)}function t(e,t){return{Label:`1`,ContentProducer:e,ProduceID:t,ReservedCode1:``,ContentPropagator:``,PropagateID:``,ReservedCode2:``}}function n(e){return`AIGC=${JSON.stringify(e)}`}export{n,e as r,t};

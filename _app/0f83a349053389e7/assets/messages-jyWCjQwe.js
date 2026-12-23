@@ -1,0 +1,1 @@
+var e={"zh-CN":{separator:`：`},en:{separator:`: `}};export{e as t};

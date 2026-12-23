@@ -1,0 +1,1 @@
+import{scene as e}from"./paper-CkkCc2fo.js";import{art as t}from"./art-CtjFXiM7.js";var n=e([`map`],()=>t(`overview`,-24,-3,1048,410));export{n as default};

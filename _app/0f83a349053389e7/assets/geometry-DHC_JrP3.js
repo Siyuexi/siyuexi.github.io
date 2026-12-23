@@ -1,0 +1,1 @@
+function e(e,t){let n=t.getBoundingClientRect();if(!t.offsetWidth||!n.width)return;let r=n.width/t.offsetWidth,i=e.getBoundingClientRect();return{x:(i.left+i.width/2-n.left)/r-t.clientLeft+t.scrollLeft,y:(i.top+i.height/2-n.top)/r-t.clientTop+t.scrollTop}}export{e as t};

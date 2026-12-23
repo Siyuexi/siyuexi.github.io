@@ -1,0 +1,1 @@
+var e=[.5,.75,1,1.25,1.5,2];function t(e,t){return e.planId===t.planId&&e.irRevision===t.irRevision&&e.source.documentId===t.source.documentId&&e.source.version===t.source.version&&e.source.fingerprint===t.source.fingerprint}export{t as n,e as t};

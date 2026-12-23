@@ -1,0 +1,1 @@
+.pm-media{margin:0}.pm-media :is(video,audio,img){max-width:100%;display:block}.pm-media figcaption{color:var(--pm-color-muted);font-family:var(--pm-font-sans);margin-top:.4em;font-size:.85em}.pm-media .pm-media-still{display:none}@media (prefers-reduced-motion:reduce){.pm-media .pm-media-motion{display:none}.pm-media .pm-media-still{display:block}}

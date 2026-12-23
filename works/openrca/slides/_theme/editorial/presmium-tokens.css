@@ -1,0 +1,67 @@
+/* The tokens of site theme editorial, generated from its theme.json. */
+
+:root:has([data-pm-site-theme-name='editorial']),
+[data-pm-site-theme-name='editorial'] {
+  --pm-font-sans: 'Hanken Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+  --pm-font-site: 'Hanken Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, sans-serif;
+  --pm-font-serif: 'Newsreader', 'Iowan Old Style', Georgia, 'Songti SC', serif;
+  --pm-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root:not(.dark):has([data-pm-site-theme-name='editorial']),
+:root:not(.dark) [data-pm-site-theme-name='editorial'] {
+  --pm-color-bg: #FFFFFF;
+  --pm-color-surface: #FFFFFF;
+  --pm-color-sunk: #F4F8F7;
+  --pm-color-chrome: #FFFFFF;
+  --pm-color-canvas: #F6FAF9;
+  --pm-color-code: #F4F8F7;
+  --pm-color-ink: #182428;
+  --pm-color-muted: #62737A;
+  --pm-color-muted-soft: #EDF3F2;
+  --pm-color-line: #E5EEEC;
+  --pm-color-line-strong: #CAD8D5;
+  --pm-color-accent: #1F7A6C;
+  --pm-color-accent-soft: #E9F5F2;
+  --pm-color-on-accent: #FFFFFF;
+  --pm-color-selected: #E9F5F2;
+  --pm-color-ok: #2A7B62;
+  --pm-color-ok-soft: #EAF5F0;
+  --pm-color-warn: #C2674A;
+  --pm-color-warn-soft: #FBF0EC;
+  --pm-color-category-1: #2B6CA3;
+  --pm-color-category-1-soft: #EDF4FA;
+  --pm-color-category-2: #C2674A;
+  --pm-color-category-2-soft: #FBF0EC;
+  --pm-color-category-4: #1F7A6C;
+  --pm-color-category-4-soft: #E9F5F2;
+}
+
+:root.dark:has([data-pm-site-theme-name='editorial']),
+:root.dark [data-pm-site-theme-name='editorial'] {
+  --pm-color-bg: #101619;
+  --pm-color-surface: #161E22;
+  --pm-color-sunk: #1C262B;
+  --pm-color-chrome: #101619;
+  --pm-color-canvas: #131A1E;
+  --pm-color-code: #172025;
+  --pm-color-ink: #E8F0EE;
+  --pm-color-muted: #8FA2A8;
+  --pm-color-muted-soft: #1F2B30;
+  --pm-color-line: #243137;
+  --pm-color-line-strong: #36474F;
+  --pm-color-accent: #57BFA9;
+  --pm-color-accent-soft: #142E2B;
+  --pm-color-on-accent: #0F1618;
+  --pm-color-selected: #142E2B;
+  --pm-color-ok: #65C9A8;
+  --pm-color-ok-soft: #152E28;
+  --pm-color-warn: #E48F73;
+  --pm-color-warn-soft: #311F1B;
+  --pm-color-category-1: #6FAEE0;
+  --pm-color-category-1-soft: #16293A;
+  --pm-color-category-2: #E48F73;
+  --pm-color-category-2-soft: #311F1B;
+  --pm-color-category-4: #57BFA9;
+  --pm-color-category-4-soft: #142E2B;
+}

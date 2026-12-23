@@ -1,0 +1,1 @@
+.pm-markmap{width:100%;height:var(--pm-markmap-height,18rem);display:block}.pm-markmap.markmap{--markmap-text-color:var(--pm-color-ink)}.pm-markmap g.markmap-node>circle:focus-visible{outline:var(--pm-size-stroke) solid currentColor;outline-offset:var(--pm-size-stroke)}

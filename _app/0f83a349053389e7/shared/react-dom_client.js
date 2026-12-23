@@ -1,0 +1,1 @@
+import{o as e}from"../assets/rolldown-runtime-C0FnF6B9.js";import{t}from"../assets/app-DnwYHTr9.js";var n=e(t()),{createRoot:r,hydrateRoot:i}=n.default,a=n.default;export{r as createRoot,a as default,i as hydrateRoot};

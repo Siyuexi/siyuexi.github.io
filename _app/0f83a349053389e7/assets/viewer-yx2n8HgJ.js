@@ -1,0 +1,1 @@
+import{t as e}from"./SessionBadge-aRas-VHx.js";function t({registerLayer:t}){t({id:`presmium.session.badge`,component:e,scope:`viewport`})}export{t as default};

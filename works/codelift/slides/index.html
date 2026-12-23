@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>CodeLift: Your Test Suite Is Secretly a Dense SWE Curriculum</title>
+    <script>(() => {
+  let chosen
+  try { chosen = localStorage.getItem('presmium-appearance') } catch {}
+  const asked = new URLSearchParams(location.search).get('presmium-appearance') || chosen
+  if (asked === 'dark' || (asked !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+})()</script>
+    <script>(() => {
+  const key = 'presmium-stale-reload'
+  // Reloads at most once in 30 s, only while online, and only where it can remember that it did: without storage a
+  // module that keeps failing would reload the page forever. Returns whether it reloads.
+  const reload = () => {
+    if (navigator.onLine === false) return false
+    try {
+      if (Date.now() - (Number(sessionStorage.getItem(key)) || 0) < 30000) return false
+      sessionStorage.setItem(key, String(Date.now()))
+    } catch { return false }
+    location.reload()
+    return true
+  }
+  const stale = new RegExp("dynamically imported module|Importing a module script failed|error loading dynamically imported module", "i")
+  addEventListener("presmium:stale-module", reload)
+  // Vite rethrows the failure unless the event is cancelled: cancel it only when the page is about to reload.
+  addEventListener('vite:preloadError', (event) => { if (reload()) event.preventDefault() })
+  addEventListener('unhandledrejection', (event) => { if (stale.test(String(event.reason && event.reason.message || event.reason))) reload() })
+  addEventListener('error', (event) => { const el = event.target; if (el && el.tagName === 'SCRIPT' && el.type === 'module') reload() }, true)
+})()</script>
+    <script type="importmap">{"imports":{"react":"/_app/0f83a349053389e7/shared/react.js","react/jsx-runtime":"/_app/0f83a349053389e7/shared/react_jsx-runtime.js","react/jsx-dev-runtime":"/_app/0f83a349053389e7/shared/react_jsx-dev-runtime.js","react-dom":"/_app/0f83a349053389e7/shared/react-dom.js","react-dom/client":"/_app/0f83a349053389e7/shared/react-dom_client.js","@lincyaw/host":"/_app/0f83a349053389e7/shared/lincyaw_host.js","@lincyaw/kernel":"/_app/0f83a349053389e7/shared/lincyaw_kernel.js","@lincyaw/kernel/contracts":"/_app/0f83a349053389e7/shared/lincyaw_kernel_contracts.js","@lincyaw/kernel/ir":"/_app/0f83a349053389e7/shared/lincyaw_kernel_ir.js","@lincyaw/kernel/reading":"/_app/0f83a349053389e7/shared/lincyaw_kernel_reading.js","@lincyaw/viewer":"/_app/0f83a349053389e7/shared/lincyaw_viewer.js","@lincyaw/viewer/domain":"/_app/0f83a349053389e7/shared/lincyaw_viewer_domain.js","@lincyaw/design":"/_app/0f83a349053389e7/shared/lincyaw_design.js","@lincyaw/addon-assistant/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-assistant_domain.js","@lincyaw/addon-assistant/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-assistant_client.js","@lincyaw/addon-classroom/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-classroom_domain.js","@lincyaw/addon-classroom/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-classroom_client.js","@lincyaw/addon-code/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-code_domain.js","@lincyaw/addon-content/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-content_domain.js","@lincyaw/addon-exec/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec_domain.js","@lincyaw/addon-exec/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec_client.js","@lincyaw/addon-exec-jupyter/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-jupyter_domain.js","@lincyaw/addon-exec-jupyter/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-jupyter_client.js","@lincyaw/addon-exec-local/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-local_domain.js","@lincyaw/addon-exec-local/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-local_client.js","@lincyaw/addon-exec-wasi/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-wasi_domain.js","@lincyaw/addon-exec-wasi/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-wasi_client.js","@lincyaw/addon-exec-webgpu/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-webgpu_domain.js","@lincyaw/addon-exec-webgpu/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-webgpu_client.js","@lincyaw/addon-guide/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-guide_domain.js","@lincyaw/addon-guide/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-guide_client.js","@lincyaw/addon-lecture/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-lecture_domain.js","@lincyaw/addon-motion/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-motion_domain.js","@lincyaw/addon-motion/scene":"/_app/0f83a349053389e7/shared/lincyaw_addon-motion_scene.js","@lincyaw/addon-publish/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-publish_domain.js","@lincyaw/addon-publish/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-publish_client.js","@lincyaw/addon-session/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-session_domain.js","@lincyaw/addon-session/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-session_client.js","@lincyaw/addon-speech/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-speech_domain.js","@lincyaw/addon-speech/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-speech_client.js","@lincyaw/addon-stage/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-stage_domain.js","@lincyaw/addon-stage/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-stage_client.js"}}</script>
+    <link rel="stylesheet" href="/_app/0f83a349053389e7/assets/app-CqSAmXVn.css">
+    <link rel="stylesheet" href="/works/codelift/slides/_theme/editorial/presmium-tokens.css">
+    <link rel="stylesheet" href="/works/codelift/slides/_theme/editorial/editorial.css">
+    <link rel="modulepreload" fetchpriority="high" href="/_app/0f83a349053389e7/assets/main-DU7LlhsB.js">
+    <link rel="preload" as="fetch" crossorigin fetchpriority="high" href="/works/codelift/slides/ir.json">
+    <script>(() => {
+      const preload = () => {
+      const pictures = {"p-cover":[],"p-opening":[],"p-problem":[],"p-multiplicity":[],"p-skew":[],"p-method":[],"p-groups":[],"p-slicing":[],"p-results":[],"p-training":[],"p-ablation":[],"p-density":[],"p-signal":[],"p-curriculum":[],"p-ending":[]}
+      const section = new URLSearchParams(location.search).get('section') || "p-cover"
+      for (const href of Array.isArray(pictures[section]) ? pictures[section] : []) {
+        const link = document.createElement('link')
+        link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'low'; link.href = href
+        document.head.appendChild(link)
+      }
+      }
+      addEventListener('DOMContentLoaded', preload, { once: true })
+    })()</script>
+    <link rel="modulepreload" fetchpriority="high" href="/_app/0f83a349053389e7/assets/app-DnwYHTr9.js">
+    <link rel="modulepreload" fetchpriority="high" href="/_app/0f83a349053389e7/assets/rolldown-runtime-C0FnF6B9.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/document.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/ablation-Xbhg2DZI.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/paper-CkkCc2fo.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/evaluation-BYQ332zn.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/art-CtjFXiM7.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/batch-KM2xmfI4.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/cover-B9yxOQFs.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/curriculum-11Yan9tB.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/density-BNBMPctY.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/ending-D1b3WNsG.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/figure1-BVoiZzXh.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/groups-BlljN5yd.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/matrix-C6ePglhp.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/method-Ai-46Etj.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/multiplicity-C5dvOW2r.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/pandas-C8FVI0EP.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/opening-C7yhacyi.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/problem-DKoOhPx-.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/ranking-BktdKSYp.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/results-dP61pV-b.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/signal-zs1aGMUc.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/skew-CvyFUXLF.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/slicing-n6vEuz70.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/snapshot-Cy9Hi7Ev.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/codelift/slides/_code/9cec713447288cfa/chunks/training-YwjECdIS.js">
+    <link rel="modulepreload" fetchpriority="low" href="/_app/0f83a349053389e7/shared/lincyaw_addon-motion_scene.js">
+    <link rel="modulepreload" fetchpriority="low" href="/_app/0f83a349053389e7/assets/rolldown-runtime-C0FnF6B9.js">
+    <link rel="modulepreload" fetchpriority="low" href="/_app/0f83a349053389e7/assets/app-DnwYHTr9.js">
+    <script type="application/json" id="presmium-app">{"kind":"document","document":"","base":"/works/codelift/slides/","lang":"en","form":"slides","ir":"/works/codelift/slides/ir.json","bundle":"/works/codelift/slides/_code/9cec713447288cfa/document.js","site":{"title":"CodeLift: Your Test Suite Is Secretly a Dense SWE Curriculum","brandTitle":"CodeLift: Your Test Suite Is Secretly a Dense SWE Curriculum","root":"/works/codelift/slides/","layout":"article","shell":{"theme":{"id":"docs","params":{"accent":"blue","typography":"sans","contentWidth":"wide"},"name":"editorial","stylesheets":["/works/codelift/slides/_theme/editorial/presmium-tokens.css","/works/codelift/slides/_theme/editorial/editorial.css"]}},"locales":[{"lang":"en","label":"English","base":"/works/codelift/slides/","layout":"article"}],"links":{"slides":true,"slidesUrl":"/works/codelift/slides","web":true,"webUrl":"/works/codelift"}},"plugins":["@lincyaw/addon-motion"],"origins":[]}</script>
+    <script type="module" fetchpriority="high" src="/_app/0f83a349053389e7/assets/main-DU7LlhsB.js"></script>
+  </head>
+  <body data-pm-site-theme-name="editorial">
+    <div id="app"></div>
+  </body>
+</html>

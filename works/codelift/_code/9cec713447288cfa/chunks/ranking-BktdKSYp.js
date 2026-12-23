@@ -1,0 +1,1 @@
+import{scene as e}from"./paper-CkkCc2fo.js";import{comparison as t}from"./pandas-C8FVI0EP.js";var n=e([`bundle`,`compare`],()=>t(`balanced`));export{n as default};

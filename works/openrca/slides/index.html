@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>OpenRCA &amp; OpenRCA 2.0: From Enterprise Telemetry to Process-Level Causal Diagnosis</title>
+    <script>(() => {
+  let chosen
+  try { chosen = localStorage.getItem('presmium-appearance') } catch {}
+  const asked = new URLSearchParams(location.search).get('presmium-appearance') || chosen
+  if (asked === 'dark' || (asked !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+})()</script>
+    <script>(() => {
+  const key = 'presmium-stale-reload'
+  // Reloads at most once in 30 s, only while online, and only where it can remember that it did: without storage a
+  // module that keeps failing would reload the page forever. Returns whether it reloads.
+  const reload = () => {
+    if (navigator.onLine === false) return false
+    try {
+      if (Date.now() - (Number(sessionStorage.getItem(key)) || 0) < 30000) return false
+      sessionStorage.setItem(key, String(Date.now()))
+    } catch { return false }
+    location.reload()
+    return true
+  }
+  const stale = new RegExp("dynamically imported module|Importing a module script failed|error loading dynamically imported module", "i")
+  addEventListener("presmium:stale-module", reload)
+  // Vite rethrows the failure unless the event is cancelled: cancel it only when the page is about to reload.
+  addEventListener('vite:preloadError', (event) => { if (reload()) event.preventDefault() })
+  addEventListener('unhandledrejection', (event) => { if (stale.test(String(event.reason && event.reason.message || event.reason))) reload() })
+  addEventListener('error', (event) => { const el = event.target; if (el && el.tagName === 'SCRIPT' && el.type === 'module') reload() }, true)
+})()</script>
+    <script type="importmap">{"imports":{"react":"/_app/0f83a349053389e7/shared/react.js","react/jsx-runtime":"/_app/0f83a349053389e7/shared/react_jsx-runtime.js","react/jsx-dev-runtime":"/_app/0f83a349053389e7/shared/react_jsx-dev-runtime.js","react-dom":"/_app/0f83a349053389e7/shared/react-dom.js","react-dom/client":"/_app/0f83a349053389e7/shared/react-dom_client.js","@lincyaw/host":"/_app/0f83a349053389e7/shared/lincyaw_host.js","@lincyaw/kernel":"/_app/0f83a349053389e7/shared/lincyaw_kernel.js","@lincyaw/kernel/contracts":"/_app/0f83a349053389e7/shared/lincyaw_kernel_contracts.js","@lincyaw/kernel/ir":"/_app/0f83a349053389e7/shared/lincyaw_kernel_ir.js","@lincyaw/kernel/reading":"/_app/0f83a349053389e7/shared/lincyaw_kernel_reading.js","@lincyaw/viewer":"/_app/0f83a349053389e7/shared/lincyaw_viewer.js","@lincyaw/viewer/domain":"/_app/0f83a349053389e7/shared/lincyaw_viewer_domain.js","@lincyaw/design":"/_app/0f83a349053389e7/shared/lincyaw_design.js","@lincyaw/addon-assistant/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-assistant_domain.js","@lincyaw/addon-assistant/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-assistant_client.js","@lincyaw/addon-classroom/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-classroom_domain.js","@lincyaw/addon-classroom/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-classroom_client.js","@lincyaw/addon-code/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-code_domain.js","@lincyaw/addon-content/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-content_domain.js","@lincyaw/addon-exec/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec_domain.js","@lincyaw/addon-exec/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec_client.js","@lincyaw/addon-exec-jupyter/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-jupyter_domain.js","@lincyaw/addon-exec-jupyter/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-jupyter_client.js","@lincyaw/addon-exec-local/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-local_domain.js","@lincyaw/addon-exec-local/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-local_client.js","@lincyaw/addon-exec-wasi/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-wasi_domain.js","@lincyaw/addon-exec-wasi/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-wasi_client.js","@lincyaw/addon-exec-webgpu/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-webgpu_domain.js","@lincyaw/addon-exec-webgpu/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-exec-webgpu_client.js","@lincyaw/addon-guide/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-guide_domain.js","@lincyaw/addon-guide/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-guide_client.js","@lincyaw/addon-lecture/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-lecture_domain.js","@lincyaw/addon-motion/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-motion_domain.js","@lincyaw/addon-motion/scene":"/_app/0f83a349053389e7/shared/lincyaw_addon-motion_scene.js","@lincyaw/addon-publish/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-publish_domain.js","@lincyaw/addon-publish/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-publish_client.js","@lincyaw/addon-session/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-session_domain.js","@lincyaw/addon-session/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-session_client.js","@lincyaw/addon-speech/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-speech_domain.js","@lincyaw/addon-speech/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-speech_client.js","@lincyaw/addon-stage/domain":"/_app/0f83a349053389e7/shared/lincyaw_addon-stage_domain.js","@lincyaw/addon-stage/client":"/_app/0f83a349053389e7/shared/lincyaw_addon-stage_client.js"}}</script>
+    <link rel="stylesheet" href="/_app/0f83a349053389e7/assets/app-CqSAmXVn.css">
+    <link rel="stylesheet" href="/works/openrca/slides/_theme/editorial/presmium-tokens.css">
+    <link rel="stylesheet" href="/works/openrca/slides/_theme/editorial/editorial.css">
+    <link rel="modulepreload" fetchpriority="high" href="/_app/0f83a349053389e7/assets/main-DU7LlhsB.js">
+    <link rel="preload" as="fetch" crossorigin fetchpriority="high" href="/works/openrca/slides/ir.json">
+    <script>(() => {
+      const preload = () => {
+      const pictures = {"p-cover":[],"p-incident":[],"p-evidence":[],"p-openrca":[],"p-task":[],"p-agent":[],"p-baseline":[],"p-gap":[],"p-causal":[],"p-pave":[],"p-findings":[],"p-case":[],"p-conclusion":[]}
+      const section = new URLSearchParams(location.search).get('section') || "p-cover"
+      for (const href of Array.isArray(pictures[section]) ? pictures[section] : []) {
+        const link = document.createElement('link')
+        link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'low'; link.href = href
+        document.head.appendChild(link)
+      }
+      }
+      addEventListener('DOMContentLoaded', preload, { once: true })
+    })()</script>
+    <link rel="modulepreload" fetchpriority="high" href="/_app/0f83a349053389e7/assets/app-DnwYHTr9.js">
+    <link rel="modulepreload" fetchpriority="high" href="/_app/0f83a349053389e7/assets/rolldown-runtime-C0FnF6B9.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/document.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/baseline-CZnBKEIe.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/paper-FWm-0onv.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/visuals-Cz94HlNw.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/conclusion-c0Y6Jp21.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/route-BVp-mewq.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/cover-B76zc69u.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/evidence-BdD3uhIh.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/incident-ClhwfINK.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/openrca_v1-Bp5rX-iJ.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/rca_agent-BmVMjkR6.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/task-CtDa4qG3.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/v2_case-CMXXoIic.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/v2_causal-DSFDasVW.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/v2_findings-DsUQCHRa.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/v2_gap-DpITNBzz.js">
+    <link rel="modulepreload" fetchpriority="low" href="/works/openrca/slides/_code/f8bd78d31102ff2e/chunks/v2_pave-D6b8R3pZ.js">
+    <link rel="modulepreload" fetchpriority="low" href="/_app/0f83a349053389e7/shared/lincyaw_addon-motion_scene.js">
+    <link rel="modulepreload" fetchpriority="low" href="/_app/0f83a349053389e7/assets/rolldown-runtime-C0FnF6B9.js">
+    <link rel="modulepreload" fetchpriority="low" href="/_app/0f83a349053389e7/assets/app-DnwYHTr9.js">
+    <script type="application/json" id="presmium-app">{"kind":"document","document":"","base":"/works/openrca/slides/","lang":"en","form":"slides","ir":"/works/openrca/slides/ir.json","bundle":"/works/openrca/slides/_code/f8bd78d31102ff2e/document.js","site":{"title":"OpenRCA & OpenRCA 2.0: From Enterprise Telemetry to Process-Level Causal Diagnosis","brandTitle":"OpenRCA & OpenRCA 2.0: From Enterprise Telemetry to Process-Level Causal Diagnosis","root":"/works/openrca/slides/","layout":"article","shell":{"theme":{"id":"docs","params":{"accent":"blue","typography":"sans","contentWidth":"wide"},"name":"editorial","stylesheets":["/works/openrca/slides/_theme/editorial/presmium-tokens.css","/works/openrca/slides/_theme/editorial/editorial.css"]}},"locales":[{"lang":"en","label":"English","base":"/works/openrca/slides/","layout":"article"}],"links":{"slides":true,"slidesUrl":"/works/openrca/slides","web":true,"webUrl":"/works/openrca"}},"plugins":["@lincyaw/addon-motion"],"origins":[]}</script>
+    <script type="module" fetchpriority="high" src="/_app/0f83a349053389e7/assets/main-DU7LlhsB.js"></script>
+  </head>
+  <body data-pm-site-theme-name="editorial">
+    <div id="app"></div>
+  </body>
+</html>

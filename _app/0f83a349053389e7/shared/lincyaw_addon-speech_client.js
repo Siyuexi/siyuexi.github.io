@@ -1,0 +1,1 @@
+export{r as browserSpeech,t as speechPlugin}from"../assets/plugin-C_IMJBdB.js";

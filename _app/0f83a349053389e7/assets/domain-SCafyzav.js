@@ -1,0 +1,1 @@
+import{Aa as e,wi as t}from"./app-DnwYHTr9.js";var n=`presmium.container`,r=e(`presmium.localEnv`);function i(e){return{connected:!1,docker:!1,devcontainer:null,languages:[],reason:e}}function a(e,r=n){return t(r,e)}export{a as i,r as n,i as r,n as t};

@@ -1,0 +1,1 @@
+import{ur as e}from"./app-DnwYHTr9.js";import{a as t}from"./state-CHcNYBQa.js";var n=n=>{t(()=>{let t=n.useViewer();return e(t.doc),e(t.position),{doc:()=>t.doc.getSnapshot(),position:()=>t.position.getSnapshot(),title:e=>t.section(e)?.title,show:e=>t.show({section:e.section,step:e.step??0})}})};export{n as default};

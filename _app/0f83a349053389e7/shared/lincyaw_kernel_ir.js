@@ -1,0 +1,1 @@
+export{t as APP_DIR,n as IR_VERSION,r as SLIDES_DIR}from"../assets/ir-BsnxQhW-.js";

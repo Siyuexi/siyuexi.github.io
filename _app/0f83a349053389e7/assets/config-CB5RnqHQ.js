@@ -1,0 +1,1 @@
+import{ma as e}from"./app-DnwYHTr9.js";var t=`presmium.publish`;function n(n){let r=e(n)?n.presmium:void 0,i=e(r)?r[t]:void 0;return{offline:!(e(i)&&i.offline===!1)}}export{n,t};

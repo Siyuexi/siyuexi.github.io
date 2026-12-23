@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 204">
+  <defs>
+    <g id="tuner">
+      <circle r="19" fill="#0b0b0e"/>
+      <circle r="17" fill="#f4efc3"/><circle r="15" fill="#3f3f4d"/>
+      <circle r="12" fill="#191821" stroke="#d6d4c5" pathLength="36" stroke-width="2" stroke-dasharray="1 2"/>
+      <rect x="-3" y="-15" width="6" height="30" fill="#e1e0ce" rx="2"/>
+      <rect x="-2" y="-14" width="4" height="6" fill="#e94633"/>
+    </g>
+    <pattern id="grille" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.7" fill="#090911"/>
+    </pattern>
+  </defs>
+  <rect width="40" height="204" rx="4" fill="#3d3b48"/>
+  <use href="#tuner" transform="translate(20 23) rotate(-29)"/>
+  <use href="#tuner" transform="translate(20 66) rotate(58)"/>
+  <g transform="translate(4 94)">
+    <path fill="#f4374d" d="M0 0h8v7H0z"/><path fill="#ffcb01" d="M8 0h8v7H8z"/><path fill="#32cada" d="M16 0h8v7h-8z"/><path fill="#ffeec8" d="M24 0h8v7h-8z"/>
+  </g>
+  <rect x="4" y="108" width="32" height="72" fill="url(#grille)"/>
+  <circle cx="10" cy="191" r="4" fill="#000"/><circle cx="10" cy="191" r="2.5" fill="#f75423"/>
+  <rect x="18" y="187" width="16" height="8" fill="#171625" rx="2"/>
+</svg>

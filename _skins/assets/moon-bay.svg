@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 330" preserveAspectRatio="none">
+  <defs>
+    <pattern id="windows" width="16" height="20" patternUnits="userSpaceOnUse">
+      <rect width="16" height="20" fill="#06389e"/><path d="M3 3h5v9H3zm9 11h3v4h-3z" fill="#0087ff"/>
+    </pattern>
+    <linearGradient id="horizon" x2="0" y2="1">
+      <stop stop-color="#1282ff"/><stop offset="1" stop-color="#0836d9"/>
+    </linearGradient>
+    <g id="pole" stroke="#000d58" stroke-width="5">
+      <path d="M0 0v245M-49 15h98M-34 42h68M-41 15l32 27m50-27L9 42M-45 5v10M-25 7v8M45 5v10M23 5v10M28 35v8M-28 35v8" fill="none"/>
+      <path d="M-4 45l-4 201H7L4 45ZM7 48h13v30H7Z" fill="#000d58"/>
+    </g>
+  </defs>
+  <path fill="url(#horizon)" d="M0 110h50v27h10v-35h24v-7h20v7h13v62h25v-18h35v51h36v-26h47v31h32v-54h24v45h26v33h45v-9h50v21h67v-10h94v17h43v-27h49v17h92v-12h34v-22h27v46h47v-16h21v-16h14v-11h34v20h64v14h52v-18h67v-20h29v-17h33v40h18v-51h22v-11h12v10h18v46h44v-62h56v33h19v-89h41v48h23v-34h19V92h33v-8h16v8h15v53h25V69h37v85h30v168H0Z"/>
+  <path fill="url(#windows)" d="M0 159h63v47h33v-17h62v36h22v-23h37v36h75v-10h46v42h55v-6h83v33h479v-34h39v9h18v-28h80v5h51v-23h33v43h75v-70h42v11h22v31h47v-32h27v-18h45v38h24v-16h35v-32h14v-13h27v-23h63v77h25V99h29v211H0Z"/>
+  <path fill="#06176c" d="M0 202h21v27h54v-15h61v43h73v-16h57v36h140v16h450v-12h61v8h109v-12h57v-17h92v-14h25v7h85v-12h65v-18h85v-18h55v24h40v-38h70v139H0Z"/>
+  <g stroke="#000d58" fill="none">
+    <path d="M-92 9Q0 57 66 41Q153 135 236 155Q347 220 421 231T683 276M-87 31Q5 84 140 43Q198 131 273 156Q355 207 444 230M-82 69Q33 123 128 71Q202 161 274 171Q364 219 440 241" stroke-width="2"/>
+    <path d="M-80 22Q33 57 87 42Q188 148 242 156Q340 222 420 232M-90 63Q6 113 83 71Q210 172 244 171Q350 220 424 239" stroke-width="1"/>
+  </g>
+  <use href="#pole" transform="translate(107 36) rotate(-3)"/><use href="#pole" transform="translate(256 154) scale(.5)"/><use href="#pole" transform="translate(432 230) scale(.3)"/>
+  <path fill="#000d58" d="M0 237l315 51 479 22 300-17 472-62 34-21v120H0Z"/>
+  <path fill="none" stroke="#60f6ff" stroke-width="2" d="M1175 291l425-53M0 290l285 10M28 275l372 21m884 7 308-22"/>
+</svg>

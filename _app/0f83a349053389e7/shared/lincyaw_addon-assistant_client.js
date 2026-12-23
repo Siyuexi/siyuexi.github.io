@@ -1,0 +1,1 @@
+export{t as assistantPlugin}from"../assets/plugin-CwWaAxxf.js";

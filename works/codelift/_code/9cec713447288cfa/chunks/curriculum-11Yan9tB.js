@@ -1,0 +1,1 @@
+import{ink as e,muted as t,scene as n,txt as r}from"./paper-CkkCc2fo.js";import{art as i}from"./art-CtjFXiM7.js";var a=n([`adapt`],()=>r(0,23,`The colors show how often the current patches pass each test.`,22,t,520)+i(`curriculum`,-20,59,1040,284)+r(0,395,`Once every patch passes a test, its weight drops to zero until a patch fails it again.`,21,e,590));export{a as default};

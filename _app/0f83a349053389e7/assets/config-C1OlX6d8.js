@@ -1,0 +1,1 @@
+import{ma as e}from"./app-DnwYHTr9.js";var t=`presmium.execLocal`,n=`devcontainer`,r=10,i=6e5;function a(t){let n=e(t)?t:{},r=n.buildTimeoutMs;return{workspace:typeof n.workspace==`string`?n.workspace:void 0,priority:typeof n.priority==`number`?n.priority:10,buildTimeoutMs:typeof r==`number`&&r>0?r:i}}export{a,t as i,r as n,n as r,i as t};
